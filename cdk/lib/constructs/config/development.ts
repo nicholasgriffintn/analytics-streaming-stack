@@ -1,0 +1,130 @@
+import { baseConfig } from './base';
+import type { EnvironmentConfig } from './types';
+
+export const developmentConfig: EnvironmentConfig = {
+  ...baseConfig,
+  environment: 'development',
+  msk: {
+    ...baseConfig.msk,
+    numberOfBrokers: 1,
+    storagePerBrokerGb: 20,
+    monitoring: 'DEFAULT',
+  },
+  openSearch: {
+    ...baseConfig.openSearch,
+    dataNodeInstanceType: 't3.small.search',
+    storageGb: 10,
+  },
+  redshift: {
+    ...baseConfig.redshift,
+    baseCapacity: 8,
+  },
+  lambda: {
+    ...baseConfig.lambda,
+    reservedConcurrentExecutions: 10,
+  },
+  flink: {
+    ...baseConfig.flink,
+    enrichmentParallelism: 1,
+    aggregationParallelism: 1,
+    attributionParallelism: 1,
+    fraudDetectionParallelism: 1,
+  },
+  monitoring: {
+    ...baseConfig.monitoring,
+    enableDetailedMonitoring: false,
+    enableEnhancedMetrics: false,
+    apiErrorThreshold: 50,
+    apiLatencyThreshold: 2000,
+    lambdaDurationThreshold: 45000,
+    evaluationPeriods: 1,
+  },
+  kafka: {
+    topics: {
+      'ad-requests': {
+        partitions: 3,
+        replicationFactor: 1,
+        retentionHours: 24,
+        cleanupPolicy: 'delete',
+        compressionType: 'lz4',
+      },
+      'ad-impressions': {
+        partitions: 2,
+        replicationFactor: 1,
+        retentionHours: 24,
+        cleanupPolicy: 'delete',
+        compressionType: 'lz4',
+      },
+      'ad-clicks': {
+        partitions: 2,
+        replicationFactor: 1,
+        retentionHours: 168,
+        cleanupPolicy: 'delete',
+        compressionType: 'lz4',
+      },
+      'conversions': {
+        partitions: 1,
+        replicationFactor: 1,
+        retentionHours: 720,
+        cleanupPolicy: 'delete',
+        compressionType: 'lz4',
+      },
+      'ad-requests-dlq': {
+        partitions: 1,
+        replicationFactor: 1,
+        retentionHours: 24,
+        cleanupPolicy: 'delete',
+        compressionType: 'lz4',
+      },
+      'ad-impressions-dlq': {
+        partitions: 1,
+        replicationFactor: 1,
+        retentionHours: 24,
+        cleanupPolicy: 'delete',
+        compressionType: 'lz4',
+      },
+      'ad-clicks-dlq': {
+        partitions: 1,
+        replicationFactor: 1,
+        retentionHours: 24,
+        cleanupPolicy: 'delete',
+        compressionType: 'lz4',
+      },
+      'conversions-dlq': {
+        partitions: 1,
+        replicationFactor: 1,
+        retentionHours: 24,
+        cleanupPolicy: 'delete',
+        compressionType: 'lz4',
+      },
+      'ad-requests-enriched': {
+        partitions: 3,
+        replicationFactor: 1,
+        retentionHours: 24,
+        cleanupPolicy: 'delete',
+        compressionType: 'lz4',
+      },
+      'ad-impressions-enriched': {
+        partitions: 2,
+        replicationFactor: 1,
+        retentionHours: 24,
+        cleanupPolicy: 'delete',
+        compressionType: 'lz4',
+      },
+      'ad-clicks-enriched': {
+        partitions: 2,
+        replicationFactor: 1,
+        retentionHours: 168,
+        cleanupPolicy: 'delete',
+        compressionType: 'lz4',
+      },
+      'conversions-enriched': {
+        partitions: 1,
+        replicationFactor: 1,
+        retentionHours: 720,
+        cleanupPolicy: 'delete',
+        compressionType: 'lz4',
+      },
+    },
+  },
+};

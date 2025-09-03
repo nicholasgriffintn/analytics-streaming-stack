@@ -1,0 +1,7 @@
+apache-flink==1.18.0
+boto3==1.34.0
+botocore==1.34.0
+opensearch-py==2.4.0
+aws-requests-auth==0.4.3
+python-dateutil==2.8.2
+pytz==2023.3

@@ -1,0 +1,131 @@
+{
+  "type": "record",
+  "name": "ConversionEvent",
+  "namespace": "com.analytics.events",
+  "fields": [
+    {
+      "name": "event_id",
+      "type": "string",
+      "doc": "Unique identifier for the event (UUID)"
+    },
+    {
+      "name": "event_type",
+      "type": {
+        "type": "enum",
+        "name": "EventType",
+        "symbols": ["conversion"]
+      },
+      "default": "conversion"
+    },
+    {
+      "name": "timestamp",
+      "type": "string",
+      "doc": "ISO 8601 timestamp when the event occurred"
+    },
+    {
+      "name": "user_id",
+      "type": "string",
+      "doc": "Hashed user identifier for privacy"
+    },
+    {
+      "name": "session_id",
+      "type": "string",
+      "doc": "User session identifier"
+    },
+    {
+      "name": "campaign_id",
+      "type": "string",
+      "doc": "Campaign identifier"
+    },
+    {
+      "name": "creative_id",
+      "type": "string",
+      "doc": "Creative asset identifier"
+    },
+    {
+      "name": "placement_id",
+      "type": "string",
+      "doc": "Ad placement identifier"
+    },
+    {
+      "name": "device_info",
+      "type": {
+        "type": "record",
+        "name": "DeviceInfo",
+        "fields": [
+          {
+            "name": "type",
+            "type": {
+              "type": "enum",
+              "name": "DeviceType",
+              "symbols": ["mobile", "desktop", "tablet"]
+            }
+          },
+          {"name": "os", "type": "string"},
+          {"name": "browser", "type": "string"}
+        ]
+      }
+    },
+    {
+      "name": "geo",
+      "type": {
+        "type": "record",
+        "name": "GeoLocation",
+        "fields": [
+          {"name": "country", "type": "string", "doc": "ISO 3166 country code"},
+          {"name": "region", "type": "string"},
+          {"name": "city", "type": "string"},
+          {"name": "lat", "type": "double"},
+          {"name": "lon", "type": "double"}
+        ]
+      }
+    },
+    {
+      "name": "user_agent",
+      "type": "string",
+      "doc": "User agent string from the request"
+    },
+    {
+      "name": "referrer",
+      "type": "string",
+      "doc": "Referrer URL"
+    },
+    {
+      "name": "custom_attributes",
+      "type": {
+        "type": "map",
+        "values": ["null", "string", "long", "double", "boolean"]
+      },
+      "default": {},
+      "doc": "Additional custom attributes as key-value pairs"
+    },
+    {
+      "name": "conversion_type",
+      "type": "string",
+      "doc": "Type of conversion (e.g., 'purchase', 'signup', 'download')"
+    },
+    {
+      "name": "conversion_value_usd",
+      "type": "double",
+      "doc": "Monetary value of the conversion in USD"
+    },
+    {
+      "name": "order_id",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Order identifier for purchase conversions"
+    },
+    {
+      "name": "product_ids",
+      "type": [
+        "null",
+        {
+          "type": "array",
+          "items": "string"
+        }
+      ],
+      "default": null,
+      "doc": "Array of product identifiers for purchase conversions"
+    }
+  ]
+}

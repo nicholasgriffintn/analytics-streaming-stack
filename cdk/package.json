@@ -1,0 +1,26 @@
+{
+  "name": "analytics-streaming-stack-cdk",
+  "version": "1.0.0",
+  "description": "AWS CDK infrastructure for the analytics streaming stack",
+  "main": "lib/index.js",
+  "scripts": {
+    "build": "tsc",
+    "build:check": "tsc --noEmit",
+    "watch": "tsc -w",
+    "deploy": "cdk deploy --all",
+    "destroy": "cdk destroy --all",
+    "diff": "cdk diff",
+    "synth": "cdk synth",
+    "outputs": "cdk list --long",
+    "lint": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^24.3.0",
+    "typescript": "^5.9.2",
+    "aws-cdk": "^2.1027.0"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "^2.214.0",
+    "constructs": "^10.4.2"
+  }
+}

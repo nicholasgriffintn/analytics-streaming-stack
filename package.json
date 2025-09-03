@@ -1,0 +1,46 @@
+{
+  "name": "analytics-streaming-stack",
+  "version": "1.0.0",
+  "description": "An example AWS stack for building a analytics service for advertising that streams data.",
+  "main": "src/index.ts",
+  "scripts": {
+    "build": "tsc",
+    "build:cdk": "cd cdk && npm run build",
+    "deploy": "npm run build:cdk && cd cdk && npm run deploy",
+    "cdk:deploy": "cd cdk && npm run deploy",
+    "cdk:destroy": "cd cdk && npm run destroy",
+    "cdk:outputs": "cd cdk && npm run outputs",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "package": "npm run build && npm pack"
+  },
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@aws-sdk/client-cloudwatch": "^3.879.0",
+    "@aws-sdk/client-cloudwatch-logs": "^3.879.0",
+    "@aws-sdk/client-dynamodb": "^3.879.0",
+    "@aws-sdk/client-s3": "^3.879.0",
+    "@aws-sdk/client-secrets-manager": "^3.879.0",
+    "@aws-sdk/client-xray": "^3.879.0",
+    "@opensearch-project/opensearch": "^3.5.1",
+    "avsc": "^5.7.9",
+    "aws-lambda": "^1.0.7",
+    "aws-xray-sdk-core": "^3.10.3",
+    "dotenv": "^17.2.2",
+    "ioredis": "^5.7.0",
+    "kafkajs": "^2.2.4",
+    "redis": "^5.8.2",
+    "winston": "^3.17.0",
+    "winston-cloudwatch": "^6.3.0",
+    "zod": "^4.1.5"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.152",
+    "@types/ioredis": "^5.0.0",
+    "@types/node": "^24.3.0",
+    "typescript": "^5.9.2"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

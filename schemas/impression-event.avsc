@@ -1,0 +1,114 @@
+{
+  "type": "record",
+  "name": "ImpressionEvent",
+  "namespace": "com.analytics.events",
+  "fields": [
+    {
+      "name": "event_id",
+      "type": "string"
+    },
+    {
+      "name": "event_type",
+      "type": {
+        "type": "enum",
+        "name": "EventType",
+        "symbols": ["impression"]
+      },
+      "default": "impression"
+    },
+    {
+      "name": "timestamp",
+      "type": "string"
+    },
+    {
+      "name": "user_id",
+      "type": "string"
+    },
+    {
+      "name": "session_id",
+      "type": "string"
+    },
+    {
+      "name": "campaign_id",
+      "type": "string"
+    },
+    {
+      "name": "creative_id",
+      "type": "string"
+    },
+    {
+      "name": "placement_id",
+      "type": "string"
+    },
+    {
+      "name": "device_info",
+      "type": {
+        "type": "record",
+        "name": "DeviceInfo",
+        "fields": [
+          {
+            "name": "type",
+            "type": {
+              "type": "enum",
+              "name": "DeviceType",
+              "symbols": ["mobile", "desktop", "tablet"]
+            }
+          },
+          {"name": "os", "type": "string"},
+          {"name": "browser", "type": "string"}
+        ]
+      }
+    },
+    {
+      "name": "geo",
+      "type": {
+        "type": "record",
+        "name": "GeoLocation",
+        "fields": [
+          {"name": "country", "type": "string"},
+          {"name": "region", "type": "string"},
+          {"name": "city", "type": "string"},
+          {"name": "lat", "type": "double"},
+          {"name": "lon", "type": "double"}
+        ]
+      }
+    },
+    {
+      "name": "user_agent",
+      "type": "string"
+    },
+    {
+      "name": "referrer",
+      "type": "string"
+    },
+    {
+      "name": "custom_attributes",
+      "type": {
+        "type": "map",
+        "values": ["null", "string", "long", "double", "boolean"]
+      },
+      "default": {}
+    },
+    {
+      "name": "bid_price_usd",
+      "type": "double",
+      "doc": "Winning bid price in USD"
+    },
+    {
+      "name": "auction_id",
+      "type": "string",
+      "doc": "Auction identifier linking request to impression"
+    },
+    {
+      "name": "ad_size",
+      "type": "string",
+      "doc": "Ad creative dimensions (e.g., '300x250')"
+    },
+    {
+      "name": "viewability_score",
+      "type": ["null", "double"],
+      "default": null,
+      "doc": "Viewability score if available (0.0 to 1.0)"
+    }
+  ]
+}
