@@ -13,7 +13,7 @@
       "type": {
         "type": "enum",
         "name": "EventType",
-        "symbols": ["ad-request", "impression", "click", "conversion"]
+        "symbols": ["AD_REQUEST", "IMPRESSION", "CLICK", "CONVERSION"]
       },
       "doc": "Type of the advertising event"
     },

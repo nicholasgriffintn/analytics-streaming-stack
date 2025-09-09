@@ -51,15 +51,82 @@ echo "✅ Schema Registry is ready!"
 
 echo "📋 Registering Avro schemas..."
 
-curl -X POST \
-  -H "Content-Type: application/vnd.schemaregistry.v1+json" \
-  --data @schemas/base-event.avsc \
-  http://localhost:8081/subjects/base-event/versions
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_ROOT="$(dirname "$SCRIPT_DIR")"
 
-curl -X POST \
-  -H "Content-Type: application/vnd.schemaregistry.v1+json" \
-  --data @schemas/impression-event.avsc \
-  http://localhost:8081/subjects/ad-impressions-value/versions
+if [ -f "$PROJECT_ROOT/schemas/base-event.avsc" ]; then
+  echo "Registering base-event schema..."
+  SCHEMA_CONTENT=$(cat "$PROJECT_ROOT/schemas/base-event.avsc")
+  echo "Schema content length: ${#SCHEMA_CONTENT} characters"
+  echo "Schema content preview: ${SCHEMA_CONTENT:0:100}..."
+
+  JSON_PAYLOAD=$(jq -n --arg schema "$SCHEMA_CONTENT" '{schema: $schema}')
+
+  echo "$JSON_PAYLOAD" | curl -X POST \
+    -H "Content-Type: application/vnd.schemaregistry.v1+json" \
+    --data @- \
+    http://localhost:8081/subjects/base-event/versions || echo "Failed to register base-event schema"
+else
+  echo "Warning: base-event.avsc not found at $PROJECT_ROOT/schemas/base-event.avsc"
+fi
+
+if [ -f "$PROJECT_ROOT/schemas/impression-event.avsc" ]; then
+  SCHEMA_CONTENT=$(cat "$PROJECT_ROOT/schemas/impression-event.avsc")
+
+  JSON_PAYLOAD=$(jq -n --arg schema "$SCHEMA_CONTENT" '{schema: $schema}')
+
+  echo "$JSON_PAYLOAD" | curl -X POST \
+    -H "Content-Type: application/vnd.schemaregistry.v1+json" \
+    --data @- \
+    http://localhost:8081/subjects/ad-impressions-value/versions || echo "Failed to register impression-event schema"
+else
+  echo "Warning: impression-event.avsc not found at $PROJECT_ROOT/schemas/impression-event.avsc"
+fi
+
+if [ -f "$PROJECT_ROOT/schemas/click-event.avsc" ]; then
+  echo "Registering click-event schema..."
+  SCHEMA_CONTENT=$(cat "$PROJECT_ROOT/schemas/click-event.avsc")
+  echo "Schema content length: ${#SCHEMA_CONTENT} characters"
+
+  JSON_PAYLOAD=$(jq -n --arg schema "$SCHEMA_CONTENT" '{schema: $schema}')
+
+  echo "$JSON_PAYLOAD" | curl -X POST \
+    -H "Content-Type: application/vnd.schemaregistry.v1+json" \
+    --data @- \
+    http://localhost:8081/subjects/ad-clicks-value/versions || echo "Failed to register click-event schema"
+else
+  echo "Warning: click-event.avsc not found at $PROJECT_ROOT/schemas/click-event.avsc"
+fi
+
+if [ -f "$PROJECT_ROOT/schemas/conversion-event.avsc" ]; then
+  echo "Registering conversion-event schema..."
+  SCHEMA_CONTENT=$(cat "$PROJECT_ROOT/schemas/conversion-event.avsc")
+  echo "Schema content length: ${#SCHEMA_CONTENT} characters"
+
+  JSON_PAYLOAD=$(jq -n --arg schema "$SCHEMA_CONTENT" '{schema: $schema}')
+
+  echo "$JSON_PAYLOAD" | curl -X POST \
+    -H "Content-Type: application/vnd.schemaregistry.v1+json" \
+    --data @- \
+    http://localhost:8081/subjects/conversions-value/versions || echo "Failed to register conversion-event schema"
+else
+  echo "Warning: conversion-event.avsc not found at $PROJECT_ROOT/schemas/conversion-event.avsc"
+fi
+
+if [ -f "$PROJECT_ROOT/schemas/ad-request-event.avsc" ]; then
+  echo "Registering ad-request-event schema..."
+  SCHEMA_CONTENT=$(cat "$PROJECT_ROOT/schemas/ad-request-event.avsc")
+  echo "Schema content length: ${#SCHEMA_CONTENT} characters"
+
+  JSON_PAYLOAD=$(jq -n --arg schema "$SCHEMA_CONTENT" '{schema: $schema}')
+
+  echo "$JSON_PAYLOAD" | curl -X POST \
+    -H "Content-Type: application/vnd.schemaregistry.v1+json" \
+    --data @- \
+    http://localhost:8081/subjects/ad-requests-value/versions || echo "Failed to register ad-request-event schema"
+else
+  echo "Warning: ad-request-event.avsc not found at $PROJECT_ROOT/schemas/ad-request-event.avsc"
+fi
 
 echo "✅ Schemas registered successfully!"
 

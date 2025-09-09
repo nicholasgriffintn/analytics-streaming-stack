@@ -72,17 +72,7 @@ This script will:
 - ✅ Set up CloudWatch log groups
 - ✅ Initialize OpenSearch indices
 
-### 4. Build and Deploy CDK Stack (Local)
-
-```bash
-# Build the CDK project
-npm run build:cdk
-
-# Deploy to local environment
-cd cdk && npm run cdk:deploy -- --context environment=development
-```
-
-### 5. Test the Setup
+### 4. Test the Setup
 
 #### Create API Keys for Testing
 
@@ -111,14 +101,15 @@ aws --endpoint-url=http://localhost:4566 secretsmanager create-secret \
     }
   }'
 
-# Verify the secret was created
-aws --endpoint-url=http://localhost:4566 secretsmanager list-secrets
+# Verify the secret was created and view its contents
+aws --endpoint-url=http://localhost:4566 secretsmanager get-secret-value --secret-id analytics/api-keys-development
 ```
 
 #### Send Test Events
 
 ```bash
 # Example API call to send events
+# Replace `your-api-key` with the actual API key, either test-api-key-123 or dev-api-key-456
 curl -X POST http://localhost:8080/events \
   -H "Content-Type: application/json" \
   -H "x-api-key: your-api-key" \

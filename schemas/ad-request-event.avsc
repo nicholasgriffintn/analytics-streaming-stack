@@ -13,9 +13,9 @@
       "type": {
         "type": "enum",
         "name": "EventType",
-        "symbols": ["ad-request"]
+        "symbols": ["AD_REQUEST"]
       },
-      "default": "ad-request"
+      "default": "AD_REQUEST"
     },
     {
       "name": "timestamp",
